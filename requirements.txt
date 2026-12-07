@@ -1,0 +1,8 @@
+segno
+mss
+Pillow
+rapidocr
+onnxruntime
+
+# Только для сборки exe (собрать.bat):
+pyinstaller

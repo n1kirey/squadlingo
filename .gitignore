@@ -1,0 +1,34 @@
+# Сборки и выпуск (собираются рядом с репозиторием, но на всякий случай)
+Squadlingo/
+Squadlingo-*/
+build/
+dist/
+release/
+*.zip
+*.spec.bak
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Журналы, кэш и личное игрока (в репозиторий не попадают никогда)
+logs/
+*.log
+keys.json
+settings.json
+cache.json
+usage.json
+translators.json
+
+# Снимки окон и свои скриншоты для проверок
+tests/screens_ui/
+tests/user_screens/
+
+# Редакторы и система
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

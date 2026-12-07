@@ -1,0 +1,74 @@
+{
+  "chat_ru_en.png": {
+    "ocr_lang": "cyrillic",
+    "messages": [
+      {
+        "nick": "Vostok_77",
+        "text": "нужна помощь на точке B"
+      },
+      {
+        "nick": "ShieldWall",
+        "text": "on my way, 30 sec"
+      },
+      {
+        "nick": "Kotik_Pilot",
+        "text": "спасибо, отходим к эвакуации"
+      },
+      {
+        "nick": "RedComet",
+        "text": "gg wp"
+      }
+    ]
+  },
+  "chat_en.png": {
+    "ocr_lang": "cyrillic",
+    "messages": [
+      {
+        "nick": "BlueHarbor",
+        "text": "need ammo resupply"
+      },
+      {
+        "nick": "Nomad_Fox",
+        "text": "watch the left flank"
+      },
+      {
+        "nick": "QuietRiver",
+        "text": "extracting in 2 min"
+      }
+    ]
+  },
+  "chat_zh.png": {
+    "ocr_lang": "ch",
+    "messages": [
+      {
+        "nick": "LongWei",
+        "text": "我们去撤离点"
+      },
+      {
+        "nick": "XiaoMing88",
+        "text": "需要支援"
+      },
+      {
+        "nick": "ShieldWall",
+        "text": "ok coming"
+      }
+    ]
+  },
+  "chat_ja.png": {
+    "ocr_lang": "ch",
+    "messages": [
+      {
+        "nick": "Sakura_Ken",
+        "text": "ありがとう"
+      },
+      {
+        "nick": "Hikari22",
+        "text": "左に敵がいます"
+      },
+      {
+        "nick": "BlueHarbor",
+        "text": "nice shot"
+      }
+    ]
+  }
+}

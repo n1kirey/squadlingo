@@ -1,0 +1,80 @@
+{
+    "name": "Helldivers 2",
+    "source": {
+        "type": "screen",
+        "screen": {
+            "use_anchor": true,
+            "anchor_text": "ОТКРЫТЬ ЧАТ",
+            "ocr_lang": "cyrillic",
+            "regions": [],
+            "anchor_areas": [
+                [
+                    0.55,
+                    0.55,
+                    1.0,
+                    1.0
+                ],
+                [
+                    0.25,
+                    0.0,
+                    0.75,
+                    0.45
+                ]
+            ],
+            "chat_height": 0.3,
+            "chat_width": 0.2,
+            "scale": 2.5,
+            "poll_seconds": 0.5,
+            "min_ocr_seconds": 1.0
+        }
+    },
+    "anticheat_warning": "У Helldivers 2 есть античит: с 20 октября 2026 года игра использует Easy Anti-Cheat. Официального разрешения или запрета на программы, которые читают экран, найти не удалось.\n\nЭта программа только делает снимки экрана (как программы записи видео) и распознаёт текст. В игру ничего не отправляется, её память и файлы не читаются, клавиши за вас не нажимаются. Но гарантировать, что античит не придерётся, нельзя. Включая чтение экрана, вы решаете сами.",
+    "translator": "auto",
+    "local_model": {
+        "enabled": false,
+        "address": "http://localhost:11434",
+        "model": ""
+    },
+    "my_language": "ru",
+    "my_nick": "",
+    "hotkeys": {
+        "reply": "F8",
+        "phrases": "F9",
+        "compact": "F11"
+    },
+    "phrases_file": "helldivers_2_phrases.json",
+    "slang_file": "helldivers_2_slang.json",
+    "default_reply_language": "en",
+    "max_messages": 30,
+    "font_size": 12,
+    "display": {
+        "monitor": null,
+        "compact": false,
+        "phone_port": 8765,
+        "overlay": {
+            "enabled": false,
+            "x": 40,
+            "y": 300,
+            "width": 520,
+            "height": 220,
+            "count": 5,
+            "seconds": 10,
+            "opacity": 0.8,
+            "font_size": 14
+        }
+    },
+    "protect": {
+        "enabled": true,
+        "grid": false,
+        "points": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+        ],
+        "numbers": true,
+        "vehicles": []
+    },
+    "process": "helldivers2.exe"
+}

@@ -1,0 +1,62 @@
+{
+    "name": "War Thunder",
+    "source": {
+        "type": "war_thunder_localhost",
+        "url": "http://127.0.0.1:8111",
+        "poll_seconds": 1.0,
+        "save_raw": false,
+        "screen": {
+            "use_anchor": false,
+            "ocr_lang": "cyrillic",
+            "regions": []
+        }
+    },
+    "translator": "auto",
+    "local_model": {
+        "enabled": false,
+        "address": "http://localhost:11434",
+        "model": ""
+    },
+    "my_language": "ru",
+    "my_nick": "",
+    "hotkeys": {
+        "reply": "F8",
+        "phrases": "F9",
+        "compact": "F11"
+    },
+    "phrases_file": "war_thunder_phrases.json",
+    "slang_file": "war_thunder_slang.json",
+    "default_reply_language": "en",
+    "max_messages": 30,
+    "font_size": 12,
+    "display": {
+        "monitor": null,
+        "compact": false,
+        "phone_port": 8765,
+        "overlay": {
+            "enabled": false,
+            "x": 40,
+            "y": 300,
+            "width": 520,
+            "height": 220,
+            "count": 5,
+            "seconds": 10,
+            "opacity": 0.8,
+            "font_size": 14
+        }
+    },
+    "protect": {
+        "enabled": true,
+        "grid": true,
+        "points": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+        ],
+        "numbers": true,
+        "vehicles": []
+    },
+    "process": "aces.exe"
+}
