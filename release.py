@@ -1,5 +1,5 @@
 # Релиз: собирает обе сборки, упаковывает zip для игроков и считает SHA-256.
-# Запуск: упаковать.bat (или python release.py). Нужен pyinstaller.
+# Запуск: pack.bat (или python release.py). Нужен pyinstaller.
 #
 # Что получается (папка release рядом с папкой исходников):
 #   <APP_NAME>-<версия>-full.zip  — полная сборка (с распознаванием экрана);
@@ -21,9 +21,9 @@ DIST = os.path.dirname(HERE)                      # сборки кладутс�
 OUT = os.path.join(DIST, "release")
 FLAVORS = ["full", "lite"]
 # Документы, которые кладутся в zip рядом с папкой программы.
-DOCS = ["README.en.md", "README.md", "LICENSE", "THIRD_PARTY_LICENSES.md", "CHANGELOG.md"]
+DOCS = ["README.md", "README.ru.md", "LICENSE", "THIRD_PARTY_LICENSES.md", "CHANGELOG.md"]
 # Чего в zip быть не должно ни при каких условиях (проверяется и тестом).
-FORBIDDEN = ["tests/", "проверить.bat", "CLAUDE.md", "__pycache__",
+FORBIDDEN = ["tests/", "check.bat", "CLAUDE.md", "RELEASE_CONTENTS.md", "__pycache__",
              "compare_ocr", "compare_translators", "windows_ocr.ps1", "keys.json", "settings.json"]
 
 
@@ -112,7 +112,7 @@ def write_sums(files, out=OUT):
 
 
 def main():
-    if "--build-only" in sys.argv:              # собрать.bat: только одна сборка, без zip
+    if "--build-only" in sys.argv:              # build.bat: только одна сборка, без zip
         flavor = sys.argv[-1] if sys.argv[-1] in FLAVORS else "full"
         build(flavor)
         print("Готово:", os.path.join(DIST, folder_name(flavor), paths.APP_NAME + ".exe"))

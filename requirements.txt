@@ -4,5 +4,5 @@ Pillow
 rapidocr
 onnxruntime
 
-# Только для сборки exe (собрать.bat):
+# Только для сборки exe (build.bat):
 pyinstaller

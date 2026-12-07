@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(HERE))       # папка с кодом пр�
 
 import paths  # noqa: E402
 paths.DATA = tempfile.mkdtemp(prefix="app_tests_")
+paths.APPDATA = paths.DATA                  # перенос старой папки настроек — тоже только во временной
 paths.PROFILES = os.path.join(paths.DATA, "profiles")
 paths.LOGS = os.path.join(paths.DATA, "logs")
 paths.RESULTS = os.path.join(paths.DATA, "results")
@@ -46,7 +47,7 @@ def main():
     games = running_games()
     if games:
         print("Игра запущена (" + ", ".join(games) + "): снимки не делаю, чтобы окна не появились поверх игры.")
-        print("Закройте игру и запустите снимки_окон.bat ещё раз.")
+        print("Закройте игру и запустите screenshots.bat ещё раз.")
         return 1
 
     # Как в программе: чёткий текст при масштабе экрана больше 100%, и координаты окон

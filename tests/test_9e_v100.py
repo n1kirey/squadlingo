@@ -113,20 +113,22 @@ def test_about_window_builds():
 
 
 def test_readme_title_and_limits():
-    """README: первая строка «# Squadlingo — Game Chat Translator», раздел ограничений (230, SmartScreen, SHA256, брандмауэр)"""
+    """README: первая строка — ссылка на другой язык, затем «# Squadlingo — Game Chat Translator», раздел ограничений (230, SmartScreen, SHA256, брандмауэр)"""
     checks = {
-        "README.en.md": ["## Known limitations", "230", "SmartScreen", "antivirus", "Get-FileHash", "SHA256SUMS.txt",
+        "README.md": ["## Known limitations", "230", "SmartScreen", "antivirus", "Get-FileHash", "SHA256SUMS.txt",
                          "Phone and Windows Firewall"],
-        "README.md": ["## Известные ограничения", "230", "SmartScreen", "антивирус", "Get-FileHash",
+        "README.ru.md": ["## Известные ограничения", "230", "SmartScreen", "антивирус", "Get-FileHash",
                       "SHA256SUMS.txt", "Телефон и брандмауэр Windows"],
     }
     for name, words in checks.items():
         with open(os.path.join(SOURCES, name), encoding="utf-8") as file:
             text = file.read()
-        equal(text.splitlines()[0], f"# {paths.APP_NAME} — {paths.APP_SUBTITLE}", f"{name}: первая строка")
+        other = {"README.md": "README.ru.md", "README.ru.md": "README.md"}[name]
+        assert f"]({other})" in text.splitlines()[0], f"{name}: в первой строке нет ссылки на {other}"
+        assert f"# {paths.APP_NAME} — {paths.APP_SUBTITLE}" in text.splitlines()[:4], f"{name}: заголовок"
         for word in words:
             assert word in text, f"{name}: нет «{word}»"
-        limits = text.split("## Known limitations" if name == "README.en.md" else "## Известные ограничения")[1]
+        limits = text.split("## Known limitations" if name == "README.md" else "## Известные ограничения")[1]
         assert "230" in limits.split("\n## ")[0], f"{name}: ограничение длины не в разделе ограничений"
 
 
@@ -141,10 +143,11 @@ def test_changelog_v100():
 def test_b09_settings_still_work():
     """Настройки b0.9 из %APPDATA%\\Squadlingo подхватываются без изменений: settings.json, профили, сленг"""
     import main
-    names = ("DATA", "PROFILES", "LOGS", "RESULTS", "SETTINGS", "BACKUP_B04")
+    names = ("APPDATA", "DATA", "PROFILES", "LOGS", "RESULTS", "SETTINGS", "BACKUP_B04")
     saved = {name: getattr(paths, name) for name in names}
     folder = tempfile.mkdtemp(prefix="app_tests_v100_")
     try:
+        paths.APPDATA = folder                            # настоящий %APPDATA% не трогаем
         paths.DATA = os.path.join(folder, paths.APP_NAME)
         paths.PROFILES = os.path.join(paths.DATA, "profiles")
         paths.LOGS = os.path.join(paths.DATA, "logs")
@@ -189,5 +192,46 @@ def test_repository_files():
     with open(os.path.join(SOURCES, "tests", "screens_ui.py"), encoding="utf-8") as file:
         code = file.read()
     assert "import helpers" not in code.split("import paths")[0], "screens_ui.py: helpers до пути к коду программы"
-    with open(os.path.join(SOURCES, "РЕЛИЗ_СОСТАВ.md"), encoding="utf-8") as file:
-        assert ".gitattributes" in file.read(), "РЕЛИЗ_СОСТАВ.md не знает про .gitattributes"
+    with open(os.path.join(SOURCES, "RELEASE_CONTENTS.md"), encoding="utf-8") as file:
+        assert ".gitattributes" in file.read(), "RELEASE_CONTENTS.md не знает про .gitattributes"
+
+
+def test_first_start_language_from_windows():
+    """Первый запуск: язык интерфейса = язык Windows (ru/en/es/zh/ja), любой другой — английский"""
+    import types
+    saved = ui.ctypes
+    cases = {0x0419: "ru", 0x0409: "en", 0x0809: "en", 0x0C0A: "es", 0x080A: "es", 0x0804: "zh", 0x0404: "zh",
+             0x0411: "ja", 0x0407: "en", 0x0422: "en", 0x040C: "en", 0x0415: "en", 0x0412: "en", 0x0000: "en"}
+    try:
+        for langid, expected in cases.items():
+            kernel = types.SimpleNamespace(GetUserDefaultUILanguage=lambda value=langid: value)
+            ui.ctypes = types.SimpleNamespace(windll=types.SimpleNamespace(kernel32=kernel))
+            equal(ui.initial_language({}), expected, f"Windows LANGID {langid:#06x}")
+
+        def broken():
+            raise OSError("нет kernel32")
+        ui.ctypes = types.SimpleNamespace(windll=types.SimpleNamespace(
+            kernel32=types.SimpleNamespace(GetUserDefaultUILanguage=broken)))
+        equal(ui.initial_language({}), "en", "язык Windows не узнать")
+    finally:
+        ui.ctypes = saved
+    # Первый запуск остаётся первым: подготовка папки настроек не создаёт settings.json.
+    names = ("APPDATA", "DATA", "PROFILES", "LOGS", "RESULTS", "SETTINGS", "BACKUP_B04")
+    saved_paths = {name: getattr(paths, name) for name in names}
+    folder = tempfile.mkdtemp(prefix="app_tests_first_")
+    try:
+        paths.APPDATA = folder                            # настоящий %APPDATA% не трогаем
+        paths.DATA = os.path.join(folder, paths.APP_NAME)
+        paths.PROFILES = os.path.join(paths.DATA, "profiles")
+        paths.LOGS = os.path.join(paths.DATA, "logs")
+        paths.RESULTS = os.path.join(paths.DATA, "results")
+        paths.SETTINGS = os.path.join(paths.DATA, "settings.json")
+        paths.BACKUP_B04 = os.path.join(paths.DATA, "backup_b0.4")
+        paths.prepare()
+        assert not os.path.exists(paths.SETTINGS), "settings.json появился до выбора языка"
+        import main
+        equal(main.load_settings(), {}, "настроек при первом запуске нет")
+    finally:
+        for name, value in saved_paths.items():
+            setattr(paths, name, value)
+        shutil.rmtree(folder, ignore_errors=True)

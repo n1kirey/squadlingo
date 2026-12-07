@@ -1,120 +1,129 @@
+*[Русская версия](README.ru.md)*
+
 # Squadlingo — Game Chat Translator
 
-*Переводчик игрового чата для War Thunder и Helldivers 2. [English version](README.en.md)*
+*Game chat translator for War Thunder and Helldivers 2.*
 
-Squadlingo читает чат онлайн-игры, переводит сообщения других игроков на ваш язык и помогает ответить
-на их языке. Работает в своём окне рядом с игрой (или на втором мониторе, или на телефоне). Только Windows.
+Squadlingo reads the chat of an online game, translates other players' messages into your language and
+helps you reply in theirs. It runs in its own window next to the game (or on a second monitor,
+or on your phone). Windows only.
 
-<!-- GIF: короткий ролик с переводом чата в бою (docs/demo.gif) -->
-*(GIF скоро будет)*
+<!-- GIF: a short clip of a battle chat being translated goes here (docs/demo.gif) -->
+*(GIF coming soon)*
 
-![Главное окно](docs/screenshots/main_ru.png)
+![Main window](docs/screenshots/main_en.png)
 
-## Игры
+## Supported games
 
-| Игра | Откуда берётся чат | Сборка |
+| Game | How the chat is read | Build |
 |---|---|---|
-| War Thunder | локальная страница самой игры (`127.0.0.1:8111`), та же, что у официальной карты | полная или лёгкая |
-| Helldivers 2 | снимки экрана и распознавание текста (OCR) в области чата | полная |
+| War Thunder | the game's own local web page (`127.0.0.1:8111`), the same one the official map uses | full or lite |
+| Helldivers 2 | screenshots + text recognition (OCR) of the chat area | full |
 
-Другие игры добавляются профилями (JSON-файл; экспорт и импорт `.squadlingo`). Игра добавляется только
-после проверки: откуда можно читать её чат и что говорят её правила и античит.
+Other games can be added as profiles (a profile is a JSON file; export/import as `.squadlingo`).
+A game is only added after checking where its chat can be read and what its rules and anti-cheat say.
 
-## Возможности
+## Features
 
-- Строка `[PL] Ivan: перевод`, под ней оригинал; язык определяется по игроку, вручную выбирается одним щелчком.
-- **Ответ (F8):** пишете на своём языке, перевод попадает в буфер обмена, вы вставляете его Ctrl+V.
-  По умолчанию ответ «Всем» на самом частом языке боя.
-- **Фразы (F9):** свой каталог фраз, клавиши 1–9 и 0, переводятся заранее.
-- Бесплатные переводчики по умолчанию (Google, MyMemory); по желанию DeepL, Microsoft, Google Cloud,
-  LibreTranslate или своя модель ИИ (Ollama, LM Studio) со своими ключами. Ключи шифруются Windows (DPAPI).
-- Словарь сленга (общий и для каждой игры), чёрный список, подсветка обращений, обратный перевод ответа.
-- Вывод: окно программы, второй монитор, компактный режим, страница для телефона в домашней сети,
-  оверлей поверх игры (по желанию).
-- Интерфейс на русском, английском, испанском, китайском и японском; можно добавить свой язык.
+- Lines like `[PL] Ivan: translation` with the original underneath; language detection per player,
+  manual language choice with one click.
+- **Reply (F8):** type in your language, the translation goes to the clipboard, you paste it with Ctrl+V.
+  The reply goes to "All" by default, in the most common language of the battle.
+- **Phrases (F9):** your own phrase catalog, keys 1–9, translated in advance.
+- Free translators by default (Google, MyMemory); optional DeepL, Microsoft, Google Cloud,
+  LibreTranslate or a local AI model (Ollama, LM Studio) with your own keys. Keys are encrypted with Windows DPAPI.
+- Slang dictionary (common and per game), blacklist, mention highlighting, back-translation of your reply.
+- Output: program window, second monitor, compact mode, a page for your phone on the home network,
+  an optional click-through overlay.
+- Interface in English, Russian, Spanish, Chinese and Japanese; you can add your own language file.
 
-## Безопасность
+| | |
+|---|---|
+| ![Reply](docs/screenshots/reply_en.png) | ![Translator settings](docs/screenshots/translator_en.png) |
+| ![Chat source](docs/screenshots/source_en.png) | ![Japanese interface](docs/screenshots/main_ja.png) |
 
-- **Без внедрения в игру, без чтения её памяти, без подмены файлов.** Squadlingo только читает чат:
-  с локальной страницы игры (War Thunder) или со снимков экрана (Helldivers 2), как программа записи видео.
-- **Программа не нажимает клавиши и не кликает в игре.** Ответ попадает в буфер обмена, вставляете его вы.
-- **Страница для телефона** работает только в домашней сети (обычный HTTP, код из 6 цифр, по умолчанию выключена).
-  Не включайте её в общей Wi-Fi. Подробнее — в разделе «Телефон и брандмауэр Windows».
-- **Оверлей** по умолчанию выключен и перед включением спрашивает подтверждение.
+## Safety
 
-> ⚠️ **Предупреждение про античит.** В Helldivers 2 стоит Easy Anti-Cheat. Официального разрешения или
-> запрета на программы, которые читают экран, найти не удалось, и гарантировать, что античит не придерётся
-> к такой программе, нельзя. Лицензионное соглашение Gaijin запрещает сторонние программы, которые мешают
-> игре; на форуме спорят, можно ли выводить окна поверх самой игры. Включая чтение экрана или оверлей, вы
-> решаете сами. Перед первым включением программа показывает это предупреждение.
+- **No injection, no memory reading, no game file changes.** Squadlingo only reads the chat: from the
+  game's local web page (War Thunder) or from screenshots (Helldivers 2), like a screen recorder.
+- **It never presses keys or clicks in the game.** Your reply goes to the clipboard; you paste it yourself.
+- **The phone page** works only on your home network (plain HTTP, 6-digit code, off by default).
+  Do not turn it on in public Wi-Fi. See "Phone and Windows Firewall" below.
+- **The overlay** is off by default and asks for confirmation.
 
-## Скачать
+> ⚠️ **Anti-cheat warning.** Helldivers 2 uses Easy Anti-Cheat. We could not find any official
+> permission or ban for programs that read the screen, and there is no guarantee the anti-cheat will
+> not flag such a program. The Gaijin license agreement forbids third-party programs that interfere with
+> the game; players argue on the forum whether windows on top of the game are allowed. Turning on screen
+> reading or the overlay is your own decision. Squadlingo shows this warning before the first use.
 
-Последняя версия — на странице [Releases](https://github.com/n1kirey/squadlingo/releases):
+## Download
 
-- `Squadlingo-<версия>-full.zip` — всё, включая распознавание экрана (около 330 МБ в распакованном виде). Нужна для Helldivers 2.
-- `Squadlingo-<версия>-lite.zip` — без распознавания экрана (около 50 МБ). Для War Thunder хватает.
-- `SHA256SUMS.txt` — контрольные суммы. Проверка в PowerShell: `Get-FileHash .\Squadlingo-<версия>-full.zip -Algorithm SHA256`,
-  сравните со строкой в файле.
+Get the latest release from [Releases](https://github.com/n1kirey/squadlingo/releases):
 
-Распакуйте zip куда угодно и запустите `Squadlingo\Squadlingo.exe` (папка `_internal` должна лежать рядом). Python не нужен.
-У программы пока нет цифровой подписи, поэтому Windows SmartScreen может предупредить: «Подробнее → Выполнить в любом случае».
+- `Squadlingo-<version>-full.zip` — everything, including screen recognition (~330 MB unpacked). Needed for Helldivers 2.
+- `Squadlingo-<version>-lite.zip` — without screen recognition (~50 MB). Enough for War Thunder.
+- `SHA256SUMS.txt` — checksums. Check in PowerShell: `Get-FileHash .\Squadlingo-<version>-full.zip -Algorithm SHA256`
+  and compare with the line in the file.
 
-Ваши настройки хранятся в `%APPDATA%\Squadlingo` и не теряются при обновлении. Если раньше стояла версия
-под прежним рабочим названием, её настройки при первом запуске копируются сюда (старая папка остаётся).
+Unpack the zip anywhere and run `Squadlingo\Squadlingo.exe` (keep the `_internal` folder next to it). Python is not needed.
+The program is not signed yet, so Windows SmartScreen may warn: "More info → Run anyway".
 
-**Проверка обновлений:** при запуске программа один раз обращается к GitHub, чтобы узнать номер последней
-версии; ничего не скачивается. Это можно отключить: «Настройки → Проверять обновления при запуске».
+Your settings live in `%APPDATA%\Squadlingo` and survive updates. If you used an earlier version under
+the previous working title, its settings are copied here on the first start (the old folder is kept).
 
-## Телефон и брандмауэр Windows
+**Update check:** at startup Squadlingo makes one request to GitHub to see the latest version number; nothing is
+downloaded. You can turn it off: Settings → Check for updates at startup.
 
-При первом включении страницы для телефона Windows спрашивает, разрешить ли Squadlingo доступ к сети.
-Отметьте **«Частные сети»** и нажмите «Разрешить доступ»; «Публичные сети» не отмечайте.
+## Phone and Windows Firewall
 
-Если нажать **«Отмена»**, Windows закроет доступ: страница на телефоне просто не откроется. Как вернуть:
-Панель управления → Брандмауэр Защитника Windows → «Разрешение взаимодействия с приложением или компонентом…» →
-«Изменить параметры» → найдите Squadlingo и поставьте галочку **«Частная»** → OK.
+The first time you turn on the phone page, Windows asks whether to allow Squadlingo on the network.
+Tick **"Private networks"** and click "Allow access"; do not tick "Public networks".
 
-## Известные ограничения
+If you click **"Cancel"**, Windows blocks it and the page simply won't open on your phone. To undo it:
+Control Panel → Windows Defender Firewall → "Allow an app or feature through Windows Defender Firewall" →
+"Change settings" → find Squadlingo and tick **"Private"** → OK.
 
-- **Длина сообщения в War Thunder** — около 230 символов. Более длинный текст игра обрезает. Программа сама
-  ответ не делит: длинный ответ пишите короче или разбейте на несколько сообщений (F8 для каждой части).
-- **SmartScreen и антивирус.** У `Squadlingo.exe` пока нет цифровой подписи, поэтому Windows SmartScreen может
-  показать «Windows защитила ваш компьютер» («Подробнее → Выполнить в любом случае»), а антивирус — отнестись к
-  программе с подозрением (так бывает с любыми неподписанными программами, собранными PyInstaller). Скачивайте
-  только со страницы [Releases](https://github.com/n1kirey/squadlingo/releases) и сверяйте контрольную сумму:
-  в PowerShell `Get-FileHash .\Squadlingo-<версия>-full.zip -Algorithm SHA256` должна совпасть со строкой в
-  `SHA256SUMS.txt` того же релиза. Если не совпала — не запускайте.
-- **Страница для телефона и брандмауэр** — см. раздел «Телефон и брандмауэр Windows» выше.
-- Только Windows. Распознавание экрана (Helldivers 2) есть только в полной сборке.
+## Known limitations
 
-## Сообщить об ошибке
+- **War Thunder message length** is about 230 characters; the game cuts longer text. Squadlingo does not split
+  replies for you: keep the reply short or send it in several parts (F8 for each part).
+- **SmartScreen and antivirus.** `Squadlingo.exe` is not code-signed yet, so Windows SmartScreen may show
+  "Windows protected your PC" ("More info → Run anyway"), and an antivirus may be suspicious of it (this
+  happens to unsigned programs built with PyInstaller). Download only from
+  [Releases](https://github.com/n1kirey/squadlingo/releases) and check the checksum: in PowerShell
+  `Get-FileHash .\Squadlingo-<version>-full.zip -Algorithm SHA256` must match the line in `SHA256SUMS.txt`
+  of the same release. If it does not match, do not run it.
+- **Phone page and firewall** — see "Phone and Windows Firewall" above.
+- Windows only. Screen recognition (Helldivers 2) is in the full build only.
 
-«Настройки → Сообщить об ошибке…» сначала показывает отчёт (версия, Windows, последние строки журнала;
-ключи, тексты чата, ники и имя пользователя убраны). Кнопка копирует его и открывает новую Issue на GitHub,
-вставляете его вы. Сама программа ничего не отправляет.
+## Reporting a problem
 
-## Свой язык интерфейса
+Settings → Report a problem… shows the report first (version, Windows, last log lines with keys, chat text,
+nicks and your user name removed). The button copies it and opens a new GitHub issue; you paste it there.
+Squadlingo sends nothing by itself.
 
-«Настройки → Язык интерфейса → Папка своих языков…» открывает `%APPDATA%\Squadlingo\lang`. Скопируйте туда
-`ui_en.json` под именем `ui_<код>.json` (например `ui_uk.json`), поменяйте `"language.name"`, переведите
-тексты и перезапустите программу. Подстановки в фигурных скобках (`{nick}`, `{n}`, `{app}`) не переводите.
-Встроенные переводы сделаны ИИ, поправки приветствуются.
+## Your own interface language
 
-## Сборка из исходников
+Settings → Language → Folder for your own languages… opens `%APPDATA%\Squadlingo\lang`. Copy `ui_en.json` there
+as `ui_<code>.json` (for example `ui_uk.json`), set `"language.name"`, translate the texts and restart.
+Do not translate placeholders in braces like `{nick}`, `{n}`, `{app}`. Corrections to the built-in translations
+(made with AI) are welcome.
 
-Python 3.14 под Windows:
+## Building from source
+
+Python 3.14 on Windows:
 
 ```
 python -m pip install -r requirements.txt
-python main.py             # запуск из исходников
-python tests\run_all.py    # проверки без игры (или проверить.bat)
-python release.py          # полная и лёгкая сборки, zip и SHA256SUMS.txt (или упаковать.bat)
+python main.py             # run from source
+python tests\run_all.py    # tests, no game needed (or check.bat)
+python release.py          # full + lite builds, zips and SHA256SUMS.txt (or pack.bat)
 ```
 
-История версий — в [CHANGELOG.md](CHANGELOG.md).
+Comments in the code are in Russian. See [CHANGELOG.md](CHANGELOG.md) for the history.
 
-## Лицензия
+## License
 
-MIT — файл [LICENSE](LICENSE). Сторонние компоненты и их лицензии: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
-War Thunder и Helldivers 2 — торговые знаки их владельцев; проект с ними не связан.
+MIT — see [LICENSE](LICENSE). Third-party components and their licenses: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+War Thunder and Helldivers 2 are trademarks of their owners; this project is not affiliated with them.

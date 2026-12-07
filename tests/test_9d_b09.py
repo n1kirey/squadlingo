@@ -61,10 +61,10 @@ def test_no_hardcoded_name_in_strings():
 
 def test_readme_uses_app_name():
     """README называют программу так же, как APP_NAME (напоминание при переименовании)"""
-    for name in ("README.en.md", "README.md"):
+    for name in ("README.md", "README.ru.md"):
         with open(os.path.join(SOURCES, name), encoding="utf-8") as file:
             text = file.read()
-        assert text.startswith(f"# {paths.APP_NAME} "), f"{name}: заголовок не с {paths.APP_NAME}"
+        assert f"{chr(10)}# {paths.APP_NAME} " in text[:200], f"{name}: заголовок не с {paths.APP_NAME}"
         assert f"%APPDATA%\\{paths.APP_NAME}" in text, f"{name}: папка настроек не %APPDATA%\\{paths.APP_NAME}"
         assert f"github.com/{paths.REPO}" in text, f"{name}: нет ссылки на github.com/{paths.REPO}"
 
@@ -326,7 +326,7 @@ def test_zip_and_checksums():
         with zipfile.ZipFile(target) as archive:
             names = archive.namelist()
         root = release.folder_name("full")
-        for needed in (f"{root}/{paths.APP_NAME}.exe", f"{root}/README.en.md", f"{root}/README.md",
+        for needed in (f"{root}/{paths.APP_NAME}.exe", f"{root}/README.md", f"{root}/README.ru.md",
                        f"{root}/LICENSE", f"{root}/THIRD_PARTY_LICENSES.md", f"{root}/CHANGELOG.md"):
             assert needed in names, f"в zip нет {needed}"
         equal(os.path.basename(target), f"{paths.APP_NAME}-{paths.VERSION}-full.zip", "имя zip")
@@ -351,7 +351,7 @@ def test_zip_and_checksums():
 def test_forbidden_files_rule():
     """Правило «служебное в zip нельзя»: тесты, bat, CLAUDE.md, наши .py, инструменты, ключи"""
     import release
-    for bad in ("App/tests/run_all.py", "App/проверить.bat", "App/CLAUDE.md", "App/main.py",
+    for bad in ("App/tests/run_all.py", "App/check.bat", "App/build.bat", "App/RELEASE_CONTENTS.md", "App/CLAUDE.md", "App/main.py",
                 "App/_internal/compare_ocr.pyc", "App/keys.json", "App/_internal/__pycache__/x.pyc"):
         assert release.forbidden(bad), f"должно быть запрещено: {bad}"
     for good in ("App/App.exe", "App/_internal/lang/ui_en.json", "App/README.md", "App/LICENSE",
@@ -365,7 +365,7 @@ def test_built_zips():
     out = os.path.join(VERSION_DIR, "release")
     sums = os.path.join(out, "SHA256SUMS.txt")
     if not os.path.exists(sums):
-        raise Skip("выпуск ещё не собран (упаковать.bat)")
+        raise Skip("выпуск ещё не собран (pack.bat)")
     with open(sums, encoding="utf-8") as file:
         lines = [line.split(" *") for line in file.read().splitlines() if line.strip()]
     equal(sorted(name for _, name in lines), sorted(release.zip_name(f) for f in release.FLAVORS), "zip в списке")
@@ -483,21 +483,21 @@ def test_gitignore():
 
 
 def test_tests_in_one_place():
-    """Проверки лежат в одном месте (Исходники/tests); корневой проверить.bat запускает их"""
+    """Проверки лежат в одном месте (Исходники/tests); корневой check.bat запускает их"""
     assert not os.path.isdir(os.path.join(VERSION_DIR, "tests")), "лишняя копия tests рядом с исходниками"
-    bat = os.path.join(VERSION_DIR, "проверить.bat")
+    bat = os.path.join(VERSION_DIR, "check.bat")
     if os.path.exists(bat):
         with open(bat, encoding="utf-8") as file:
             text = file.read()
-        assert "tests\\run_all.py" in text and os.path.basename(SOURCES) in text, "проверить.bat не туда"
+        assert "tests\\run_all.py" in text and os.path.basename(SOURCES) in text, "check.bat не туда"
 
 
 def test_readme_contents():
     """README: безопасность, античит, строка про обращение к GitHub, скриншоты на месте"""
     checks = {
-        "README.en.md": ["No injection", "clipboard", "Easy Anti-Cheat", "one request to GitHub",
+        "README.md": ["No injection", "clipboard", "Easy Anti-Cheat", "one request to GitHub",
                          "turn it off", "GIF"],
-        "README.md": ["Без внедрения", "буфер обмена", "Easy Anti-Cheat", "один раз обращается к GitHub",
+        "README.ru.md": ["Без внедрения", "буфер обмена", "Easy Anti-Cheat", "один раз обращается к GitHub",
                       "можно отключить", "GIF"],
     }
     for name, words in checks.items():
@@ -566,7 +566,7 @@ def test_zip_has_no_old_name():
     import release
     out = os.path.join(VERSION_DIR, "release")
     if not os.path.exists(os.path.join(out, "SHA256SUMS.txt")):
-        raise Skip("выпуск ещё не собран (упаковать.bat)")
+        raise Skip("выпуск ещё не собран (pack.bat)")
     for name in os.listdir(out):
         assert not old_name_found(name), f"в папке выпуска старое имя: {name}"
     for flavor in release.FLAVORS:
@@ -575,7 +575,7 @@ def test_zip_has_no_old_name():
             bad = [n for n in names if old_name_found(n)]
             assert not bad, f"{flavor}: старое имя в zip: {bad[:5]}"
             assert f"{release.folder_name(flavor)}/{paths.APP_NAME}.exe" in names, f"{flavor}: нет exe"
-            for doc in ("README.en.md", "README.md", "LICENSE"):
+            for doc in ("README.md", "README.ru.md", "LICENSE"):
                 text = archive.read(f"{release.folder_name(flavor)}/{doc}").decode("utf-8")
                 assert not old_name_found(text), f"{flavor}: старое имя в {doc}"
 
@@ -616,8 +616,8 @@ def test_firewall_hint():
                 assert word in text, f"{code}: нет «{word}»"
     finally:
         ui.set_language("ru")
-    for name, needed in (("README.en.md", ["Firewall", "Cancel", "Private"]),
-                         ("README.md", ["брандмауэр", "Отмена", "Частная"])):
+    for name, needed in (("README.md", ["Firewall", "Cancel", "Private"]),
+                         ("README.ru.md", ["брандмауэр", "Отмена", "Частная"])):
         with open(os.path.join(SOURCES, name), encoding="utf-8") as file:
             text = file.read()
         for word in needed:

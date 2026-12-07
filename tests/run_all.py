@@ -1,4 +1,4 @@
-# Запуск всех проверок без игры: python tests\run_all.py  (или проверить.bat).
+# Запуск всех проверок без игры: python tests\run_all.py  (или check.bat).
 #
 # Каждый файл test_*.py содержит функции test_*. Функция прошла, если не упала.
 # Если упала — показываем причину. Если проверке чего-то не хватает (нет интернета,
@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 # Временная папка вместо %APPDATA%\<APP_NAME> — до импорта модулей программы.
 import paths  # noqa: E402
 paths.DATA = tempfile.mkdtemp(prefix="app_tests_")
+paths.APPDATA = paths.DATA                  # перенос старой папки настроек — тоже только во временной
 paths.PROFILES = os.path.join(paths.DATA, "profiles")
 paths.LOGS = os.path.join(paths.DATA, "logs")
 paths.RESULTS = os.path.join(paths.DATA, "results")
