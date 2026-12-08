@@ -8,9 +8,6 @@ Squadlingo reads the chat of an online game, translates other players' messages 
 helps you reply in theirs. It runs in its own window next to the game (or on a second monitor,
 or on your phone). Windows only.
 
-<!-- GIF: a short clip of a battle chat being translated goes here (docs/demo.gif) -->
-*(GIF coming soon)*
-
 ![Main window](docs/screenshots/main_en.png)
 
 ## Supported games
@@ -68,6 +65,8 @@ Get the latest release from [Releases](https://github.com/n1kirey/squadlingo/rel
 
 Unpack the zip anywhere and run `Squadlingo\Squadlingo.exe` (keep the `_internal` folder next to it). Python is not needed.
 The program is not signed yet, so Windows SmartScreen may warn: "More info → Run anyway".
+Some antivirus programs (for example Bkav) may also report a false positive for the unsigned exe. You can check
+the download against `SHA256SUMS.txt`; the source code is open, and you can build the exe yourself with `build.bat`.
 
 Your settings live in `%APPDATA%\Squadlingo` and survive updates. If you used an earlier version under
 the previous working title, its settings are copied here on the first start (the old folder is kept).

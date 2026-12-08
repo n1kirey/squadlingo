@@ -493,18 +493,19 @@ def test_tests_in_one_place():
 
 
 def test_readme_contents():
-    """README: безопасность, античит, строка про обращение к GitHub, скриншоты на месте"""
+    """README: безопасность, античит, строка про обращение к GitHub, заметка про антивирус, скриншоты, без заглушки GIF"""
     checks = {
         "README.md": ["No injection", "clipboard", "Easy Anti-Cheat", "one request to GitHub",
-                         "turn it off", "GIF"],
+                         "turn it off", "Bkav", "build.bat"],
         "README.ru.md": ["Без внедрения", "буфер обмена", "Easy Anti-Cheat", "один раз обращается к GitHub",
-                      "можно отключить", "GIF"],
+                      "можно отключить", "Bkav", "build.bat"],
     }
     for name, words in checks.items():
         with open(os.path.join(SOURCES, name), encoding="utf-8") as file:
             text = file.read()
         for word in words:
             assert word in text, f"{name}: нет «{word}»"
+        assert "GIF" not in text, f"{name}: осталась заглушка GIF"
         for image in re.findall(r"\]\((docs/[^)]+\.png)\)", text):
             assert os.path.exists(os.path.join(SOURCES, image)), f"{name}: нет картинки {image}"
 
